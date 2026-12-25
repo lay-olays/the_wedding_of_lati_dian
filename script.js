@@ -1,8 +1,8 @@
 const STORAGE_KEY = "wedding_demo_data_v3";
 
 const defaultData = {
-  names: "Lati & Dian",
-  eventDate: "2027-01-20T09:00",
+  names: "Yusuf & Sari",
+  eventDate: "2027-06-20T09:00",
   location: "Pondok Abah, Cikopo Sel-Nagrog, Sukamahi-megamendung",
   account: "1234567890",
   wishes: [
@@ -59,8 +59,6 @@ function render() {
   document.getElementById("hero-names").textContent = state.names;
   document.getElementById("cover-date").textContent = formatTanggalIndo(state.eventDate);
   document.getElementById("hero-location").textContent = state.location;
-
-
 }
 
 function updateCountdown() {
@@ -175,21 +173,7 @@ document.getElementById("copy-btn").addEventListener("click", async (e) => {
   }
 });
 
-// Submit RSVP
-// ... kode di atasnya (Salin rekening) biarkan tetap seperti semula ...
-document.getElementById("copy-btn").addEventListener("click", async (e) => {
-  try {
-    await navigator.clipboard.writeText(state.account);
-    e.currentTarget.textContent = "Tersalin";
-    setTimeout(() => {
-      e.currentTarget.textContent = "Salin";
-    }, 1500);
-  } catch {
-    alert("Gagal menyalin nomor rekening.");
-  }
-});
-
-// ⬇️ TEMPELKAN KODE BARU DI SINI (menggantikan blok Submit RSVP lama) ⬇️
+// Submit RSVP ke Google Sheets
 const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwsvS6QUPfYIo5QzDPzG0zY3SR20n_cTzAXgBIs3ZF14Og5lGrCfvebuyYC5O8Ft6awaA/exec";
 
 const rsvpForm = document.getElementById("rsvp-form");
@@ -228,8 +212,6 @@ if (rsvpForm) {
     }
   });
 }
-
-// ⬆️ BATAS AKHIR KODE RSVP BARU ⬆️
 
 render();
 updateCountdown();
