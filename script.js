@@ -61,15 +61,6 @@ function render() {
   document.getElementById("hero-location").textContent = state.location;
 
 
-    .map(
-      (w) => `
-        <li class="wish-item">
-          <strong>${escapeHtml(w.name)}</strong> <span>(${escapeHtml(w.status)})</span>
-          <p style="margin:6px 0 0">${escapeHtml(w.message)}</p>
-        </li>
-      `
-    )
-    .join("");
 }
 
 function updateCountdown() {
