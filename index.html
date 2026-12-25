@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Undangan Pernikahan — Lati &amp; Dian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio id="bg-music" loop preload="metadata">
+    <source src="assets/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="phone-frame">
+    <!-- Cover -->
+    <section id="cover" class="cover active">
+      <p class="eyebrow">The Wedding of</p>
+      <h1 id="cover-names" class="couple-title">Lati &amp; Dian</h1>
+      <p id="cover-date" class="date-text">Rabu,20 Januari</p>
+
+      <div class="guest-box">
+        <span>Kepada Yth.</span>
+        <strong id="guest-name">Tamu Undangan</strong>
+      </div>
+
+      <button id="open-btn" class="btn-primary" type="button">Buka Undangan</button>
+    </section>
+
+    <!-- Konten Utama -->
+    <div id="content" class="content hidden">
+      <header class="hero-card">
+        <p class="eyebrow">Save The Date</p>
+        <h2 id="hero-names" class="couple-title">Lati &amp; Dian</h2>
+        <img src="assets/couple.jpg" alt="Foto Lati dan Dian" class="hero-photo" />
+        <p id="hero-location" class="muted">Pondok Abah, Cikopo Sel-Nagrog, Sukamahi-Megamendung</p>
+
+        <div class="countdown" aria-label="Hitung mundur acara">
+          <div><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </header>
+
+      <section class="card greeting-card">
+        <p class="arabic-salam" dir="rtl" lang="ar">
+          السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
+        </p>
+        <p class="greeting-text">
+          Atas Berkah dan Rahmat Allah Subhanallahu Wa Ta'ala. Tanpa mengurangi rasa hormat.
+          Kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara pernikahan kami:
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>Mempelai</h3>
+        <div class="couple-grid">
+          <figure class="profile">
+            <img src="assets/lati.jpg" alt="Siti Latipah">
+            <figcaption><strong>Siti Latipah</strong> Putri Bapak Agus Suwarna &amp; Ibu Rita Lestari</figcaption>
+          </figure>
+          <figure class="profile">
+            <img src="assets/dian.jpg" alt="Dian Setiawan">
+            <figcaption><strong>Dian Setiawan</strong> Putra Bapak Tata Susanto &amp; Ibu Holiah (Alm)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Galeri Foto</h3>
+        <div class="gallery-grid">
+          <img src="assets/gallery-1.jpg" alt="Foto momen 1" class="gallery-item" />
+          <img src="assets/gallery-2.jpg" alt="Foto momen 2" class="gallery-item" />
+          <img src="assets/gallery-3.jpg" alt="Foto momen 3" class="gallery-item" />
+          <img src="assets/gallery-4.jpg" alt="Foto momen 4" class="gallery-item" />
+        </div>
+      </section>
+
+      <section class="card verse-card">
+        <p class="arabic-salam" dir="rtl" lang="ar">
+          وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةًۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ
+        </p>
+        <p class="verse-translation">
+          Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu
+          dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu
+          rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat
+          tanda-anda (kebesaran Allah) bagi kaum yang berpikir.
+        </p>
+        <p class="verse-source">— Ar-Rum · Ayat 21 —</p>
+      </section>
+
+      <section class="card">
+        <h3>Amplop Digital</h3>
+        <div class="bank-row">
+          <div>
+            <strong>Bank BCA</strong>
+            <p id="rek-number">1234567890 a.n. Yusuf Pratama</p>
+          </div>
+          <button id="copy-btn" class="btn-secondary" type="button">Salin</button>
+        </div>
+      </section>
+
+      
+    </div>
+
+    <!-- Kontrol Auto Scroll & Musik -->
+    <button id="scroll-btn" class="fab fab-scroll" type="button" aria-pressed="false">Auto Scroll: Off</button>
+    <button id="music-btn" class="fab fab-music" type="button" aria-pressed="false">Musik: Off</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
