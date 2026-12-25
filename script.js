@@ -2,7 +2,7 @@ const STORAGE_KEY = "wedding_demo_data_v3";
 
 const defaultData = {
   names: "Yusuf & Sari",
-  eventDate: "2027-06-20T09:00",
+  eventDate: "2027-01-20T09:00",
   location: "Pondok Abah, Cikopo Sel-Nagrog, Sukamahi-megamendung",
   account: "1234567890",
   wishes: [
