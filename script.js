@@ -60,8 +60,7 @@ function render() {
   document.getElementById("cover-date").textContent = formatTanggalIndo(state.eventDate);
   document.getElementById("hero-location").textContent = state.location;
 
-  const wishList = document.getElementById("wish-list");
-  wishList.innerHTML = state.wishes
+
     .map(
       (w) => `
         <li class="wish-item">
