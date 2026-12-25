@@ -174,7 +174,7 @@ document.getElementById("copy-btn").addEventListener("click", async (e) => {
 });
 
 // Submit RSVP ke Google Sheets
-const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwsvS6QUPfYIo5QzDPzG0zY3SR20n_cTzAXgBIs3ZF14Og5lGrCfvebuyYC5O8Ft6awaA/exec";
+const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzZWNMkQ1eVVCNJVwIZwr-6Y-MyzWffJRp2QqDzqTUThEX9zh-Yi049i2fGGItnZucGHA/exec";
 
 const rsvpForm = document.getElementById("rsvp-form");
 const rsvpSubmit = document.getElementById("rsvp-submit");
