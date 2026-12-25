@@ -186,18 +186,60 @@ document.getElementById("copy-btn").addEventListener("click", async (e) => {
 });
 
 // Submit RSVP
-document.getElementById("rsvp-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("rsvp-name").value.trim();
-  const status = document.getElementById("rsvp-status").value;
-  const message = document.getElementById("rsvp-msg").value.trim();
-  if (!name || !message) return;
-
-  state.wishes.unshift({ name, status, message });
-  saveData();
-  render();
-  e.target.reset();
+// ... kode di atasnya (Salin rekening) biarkan tetap seperti semula ...
+document.getElementById("copy-btn").addEventListener("click", async (e) => {
+  try {
+    await navigator.clipboard.writeText(state.account);
+    e.currentTarget.textContent = "Tersalin";
+    setTimeout(() => {
+      e.currentTarget.textContent = "Salin";
+    }, 1500);
+  } catch {
+    alert("Gagal menyalin nomor rekening.");
+  }
 });
+
+// ⬇️ TEMPELKAN KODE BARU DI SINI (menggantikan blok Submit RSVP lama) ⬇️
+const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwsvS6QUPfYIo5QzDPzG0zY3SR20n_cTzAXgBIs3ZF14Og5lGrCfvebuyYC5O8Ft6awaA/exec";
+
+const rsvpForm = document.getElementById("rsvp-form");
+const rsvpSubmit = document.getElementById("rsvp-submit");
+const rsvpFeedback = document.getElementById("rsvp-feedback");
+
+if (rsvpForm) {
+  rsvpForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const payload = {
+      name: document.getElementById("rsvp-name").value.trim(),
+      status: document.getElementById("rsvp-status").value,
+      message: document.getElementById("rsvp-msg").value.trim()
+    };
+
+    if (!payload.name || !payload.message) return;
+
+    rsvpSubmit.disabled = true;
+    rsvpFeedback.textContent = "Mengirim ucapan...";
+
+    try {
+      await fetch(RSVP_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      rsvpForm.reset();
+      rsvpFeedback.textContent = "Terima kasih, ucapan Anda sudah terkirim.";
+    } catch {
+      rsvpFeedback.textContent = "Gagal mengirim. Coba beberapa saat lagi.";
+    } finally {
+      rsvpSubmit.disabled = false;
+    }
+  });
+}
+
+// ⬆️ BATAS AKHIR KODE RSVP BARU ⬆️
 
 render();
 updateCountdown();

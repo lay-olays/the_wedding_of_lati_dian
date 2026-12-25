@@ -106,7 +106,21 @@
         </div>
       </section>
 
-      
+ <section class="card">
+  <h3>RSVP &amp; Ucapan</h3>
+  <form id="rsvp-form" class="rsvp-form">
+    <input id="rsvp-name" type="text" placeholder="Nama Anda" required />
+    <select id="rsvp-status">
+      <option value="Hadir">Hadir</option>
+      <option value="Masih Ragu">Masih Ragu</option>
+      <option value="Tidak Hadir">Tidak Hadir</option>
+    </select>
+    <textarea id="rsvp-msg" rows="3" placeholder="Tulis ucapan &amp; doa..." required></textarea>
+    <button id="rsvp-submit" class="btn-primary" type="submit">Kirim Ucapan</button>
+    <p id="rsvp-feedback" class="muted" role="status"></p>
+  </form>
+</section>
+
     </div>
 
     <!-- Kontrol Auto Scroll & Musik -->
